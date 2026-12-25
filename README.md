@@ -21,10 +21,10 @@ The manuscripts here are the originals; the Zenn (Japanese) and DEV (English) po
 
 ## 意味で守る層は意味で破れる
 - 原稿: [owasp-semantic-firewall-zenn.md](owasp-semantic-firewall-zenn.md)
-- 写し: Zenn（公開後にURL追加）
+- 写し: https://zenn.dev/nkaki/articles/1af53e9c0fd38b
 
 ## A Layer That Defends by Meaning Can Be Broken by Meaning
 - Manuscript: [owasp-semantic-firewall-dev.md](owasp-semantic-firewall-dev.md)
-- Copy: DEV（公開後にURL追加 / URL to be added after publication）
+- Copy: https://dev.to/kaki/a-layer-that-defends-by-meaning-can-be-broken-by-meaning-three-owasp-documents-and-the-design-of-2mcl
 
 自己紹介: https://github.com/nkaki2
