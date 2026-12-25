@@ -19,4 +19,12 @@ The manuscripts here are the originals; the Zenn (Japanese) and DEV (English) po
 - Manuscript: [health-dashboard-dev.md](health-dashboard-dev.md)
 - Copy: https://dev.to/kaki/building-your-own-health-dashboard-two-ways-to-get-your-data-out-m9j
 
+## 意味で守る層は意味で破れる
+- 原稿: [owasp-semantic-firewall-zenn.md](owasp-semantic-firewall-zenn.md)
+- 写し: Zenn（公開後にURL追加）
+
+## A Layer That Defends by Meaning Can Be Broken by Meaning
+- Manuscript: [owasp-semantic-firewall-dev.md](owasp-semantic-firewall-dev.md)
+- Copy: DEV（公開後にURL追加 / URL to be added after publication）
+
 自己紹介: https://github.com/nkaki2
