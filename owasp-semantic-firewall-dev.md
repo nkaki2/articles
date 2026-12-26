@@ -30,13 +30,17 @@ The three documents are designed to reference each other. AIVSS findings map to 
 
 ## 3. The semantic firewall, and how it gets attacked
 
-The natural centerpiece of defense is meaning verification: a layer that checks the meaning of tool calls, interprets context, and decides whether execution is allowed. Call it a semantic firewall. The name actually exists in the Top 10 itself, as one of the mitigations for ASI02: verify the meaning of tool calls, and when ambiguous, fail closed. For ASI01 as well, treating input as untrusted and verifying meaning appear as common countermeasures.
+The natural centerpiece of defense is intent verification: a layer that reads from context what a tool call is trying to do, and decides whether execution is allowed. Call it intent verification (a semantic firewall).
 
-But there is a structural problem. A layer that reads meaning can be deceived by meaning. The semantic firewall itself becomes an attack target. This is the same shape as MAESTRO Layer 6's warning that security agents themselves become targets.
+What this article calls "meaning" is mostly the reading of intent: inferring what a tool call is trying to do from symbols and context. That is not the meaning a person receives; the AI handles only the symbol side.
+
+The name actually exists in the Top 10 itself, as one of the mitigations for ASI02: verify the meaning of tool calls, and when ambiguous, fail closed. For ASI01 as well, treating input as untrusted and verifying meaning appear as common countermeasures.
+
+But there is a structural problem. A layer that reads intent can be deceived by context. The semantic firewall itself becomes an attack target. This is the same shape as MAESTRO Layer 6's warning that security agents themselves become targets.
 
 Human approval is not a cure-all either. Putting human approval before important or irreversible operations is basic practice, but as ASI09 shows, approval itself can be drawn out by a persuasive explanation. Having an approval step does not mean you are safe.
 
-The conclusion is simple. Defense by meaning alone does not close. It has to be paired with defense by form.
+The conclusion is simple. Defense by intent alone is not enough. It has to be paired with defense by form.
 
 ## 4. The form side — signatures, caps, and a deterministic harness
 
@@ -72,6 +76,8 @@ flowchart TD
     HUM -->|"approval / criteria revision"| H
 ```
 
+In the diagram, "meaning" refers not to the meaning a person receives, but to reading a tool call's intent from context.
+
 Four points matter.
 
 The routing layer is a judgment-only AI that routes with confidence attached. Confidential, repetitive, low-risk work goes to a local LLM; hard problems, long context, and high-risk work go to a paid API. Where processing happens is itself a design decision about the confidentiality boundary.
@@ -86,7 +92,7 @@ The human is not only an approver but also the one who updates the criteria. Dec
 
 This configuration has unresolved weaknesses.
 
-The routing layer itself is an attack target. As a judgment-only AI, it can be deceived by meaning. How to calibrate its confidence is also unresolved; high confidence does not guarantee correctness.
+The routing layer itself is an attack target. As a judgment-only AI, it can be deceived by context. How to calibrate its confidence is also unresolved; high confidence does not guarantee correctness.
 
 Some operations cannot be rolled back. Sending, publishing, and paying cannot be undone after execution. These require decisions in advance; the harness's rollback cannot substitute for that.
 
@@ -94,11 +100,11 @@ The risk that an AI finds a detour slipping through the logical paths humans ant
 
 The audit AI is also an AI. Where to draw the line between deterministic rules and judgment, and how to keep the audit system independent, remain questions that come back with every design.
 
-## 7. Closing — both form and meaning
+## 7. Closing — both form and intent
 
-Protect distributed instructions and execution on both sides, "form" and "meaning," place a harness and sandbox on the outside, and add an independent audit AI. Proposals distributed, decisions in one place. That is the current design.
+Protect distributed instructions and execution on both sides, "form" and "intent," place a harness and sandbox on the outside, and add an independent audit AI. Proposals distributed, decisions in one place. That is the current design.
 
-This is also a networking story. Cloud communication is moving from microservices on Kubernetes and OCI-standard containers toward AI agents. If containers for AI agents become standardized, and signed, encrypted communication is standardized over TLS, xDS, and the like, then boundary design becomes network design itself. AI has dissolved into communication. That is exactly why whose instruction it is, what the scope of authority is, and whether it can be traced afterwards must be bound at design time. This is not merely a question of specification correctness. It is a question of validity.
+This is also a networking story. Cloud communication is moving from microservices on Kubernetes and OCI-standard containers toward AI agents. A standardized way to connect agents to each other with signing and TLS, the way OCI containers and xDS connect services, has not been established yet. If it becomes standardized, then boundary design becomes network design itself. AI has dissolved into communication. That is exactly why whose instruction it is, what the scope of authority is, and whether it can be traced afterwards must be bound at design time. This is not merely a question of specification correctness. It is a question of validity.
 
 ## Sources
 
